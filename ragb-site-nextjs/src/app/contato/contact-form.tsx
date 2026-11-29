@@ -61,6 +61,7 @@ export default function ContactForm() {
   const [turnstileToken, setTurnstileToken] = useState("");
   const [turnstileError, setTurnstileError] = useState("");
   const [status, setStatus] = useState<FormStatus>("idle");
+  const [statusMessage, setStatusMessage] = useState("");
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
 
   const renderTurnstile = useCallback(() => {
@@ -127,6 +128,11 @@ export default function ContactForm() {
 
       if (!response.ok || !result?.ok) {
         setFieldErrors(result?.fieldErrors ?? {});
+        setStatusMessage(
+          response.status === 429
+            ? "Recebemos muitas solicitações em pouco tempo. Aguarde um momento e tente novamente. Seus dados foram preservados."
+            : "Não foi possível enviar sua mensagem agora. Seus dados foram preservados. Tente novamente ou continue pelo WhatsApp.",
+        );
         setStatus("error");
         if (turnstileToken) resetTurnstile();
         return;
@@ -136,6 +142,7 @@ export default function ContactForm() {
       resetTurnstile();
       setStatus("success");
     } catch {
+      setStatusMessage("Não foi possível enviar sua mensagem agora. Seus dados foram preservados. Tente novamente ou continue pelo WhatsApp.");
       setStatus("error");
       if (turnstileToken) resetTurnstile();
     }
@@ -253,7 +260,8 @@ export default function ContactForm() {
       )}
 
       <p className={styles.privacy}>
-        Ao enviar, você autoriza a Leggare a utilizar os dados informados exclusivamente para responder à sua solicitação.
+        Os dados informados serão utilizados para atender à sua solicitação e dar continuidade ao contato comercial. Saiba mais em nossa{" "}
+        <a href="/privacidade">Política de Privacidade</a>.
       </p>
 
       <div className={styles.actions}>
@@ -268,7 +276,7 @@ export default function ContactForm() {
 
       <p className={styles.status} aria-live="polite" role={status === "error" ? "alert" : "status"}>
         {status === "success" && "Mensagem enviada com sucesso. Nossa equipe recebeu sua solicitação e entrará em contato."}
-        {status === "error" && "Não foi possível enviar sua mensagem agora. Seus dados foram preservados. Tente novamente ou continue pelo WhatsApp."}
+        {status === "error" && statusMessage}
       </p>
     </form>
   );

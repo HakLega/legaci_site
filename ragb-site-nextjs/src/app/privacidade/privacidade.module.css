@@ -1,0 +1,16 @@
+.page { min-height: 100vh; background: var(--white); }
+.hero { padding-block: clamp(62px, 8vw, 94px) clamp(48px, 6vw, 70px); background: var(--paper); border-bottom: 1px solid var(--line); }
+.eyebrow { margin: 0 0 18px; color: var(--clay); font-size: 11px; font-weight: 800; letter-spacing: .15em; line-height: 1.4; text-transform: uppercase; }
+.title { max-width: 850px; margin: 0; color: var(--ink); font-family: Georgia, "Times New Roman", serif; font-size: clamp(44px, 6vw, 68px); font-weight: 400; letter-spacing: -.045em; line-height: 1.08; }
+.intro { max-width: 720px; margin: 20px 0 0; color: var(--muted); font-size: 16px; line-height: 1.75; }
+.content { max-width: 900px; padding-block: 54px 100px; }
+.draft { margin-bottom: 38px; padding: 18px 22px; border-left: 3px solid var(--clay); color: var(--ink-soft); background: var(--paper); font-size: 14px; line-height: 1.75; }
+.draft strong { color: var(--ink); }
+.section { padding-block: 25px; border-bottom: 1px solid var(--line); }
+.section h2 { margin: 0; color: var(--ink); font-family: Georgia, "Times New Roman", serif; font-size: clamp(22px, 3vw, 28px); font-weight: 400; letter-spacing: -.025em; line-height: 1.25; }
+.section p, .section ul { margin: 13px 0 0; color: var(--muted); font-size: 14px; line-height: 1.85; }
+.section p + p { margin-top: 10px; }
+.section ul { padding-left: 22px; }
+.section li + li { margin-top: 5px; }
+.section a { color: var(--forest); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 720px) { .content { padding-block: 36px 72px; } .draft { padding: 15px 17px; } .section { padding-block: 21px; } }

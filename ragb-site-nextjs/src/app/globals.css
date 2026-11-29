@@ -191,6 +191,8 @@ a:focus-visible, button:focus-visible {
 .footer-inner p, .footer-meta > span { margin: 0; color: #c0ccc3; font-size: 11px; }
 .footer-meta { display: flex; align-items: center; gap: 24px; }
 .footer-meta p { margin: 0; }
+.footer-meta > a { color: #e0e7df; font-size: 11px; text-underline-offset: 3px; }
+.footer-meta > a:hover { text-decoration: underline; }
 
 @media (max-width: 900px) {
   .container { width: min(var(--container), calc(100% - 48px)); }
@@ -255,7 +257,7 @@ a:focus-visible, button:focus-visible {
   .process-list li { grid-template-columns: 34px 34px 1fr 18px; gap: 9px; }
   .step-title { font-size: 18px; }
   .footer-inner { align-items: flex-start; flex-direction: column; gap: 12px; }
-  .footer-meta { width: 100%; justify-content: space-between; gap: 12px; padding-top: 11px; border-top: 1px solid rgb(255 255 255 / 14%); }
+  .footer-meta { width: 100%; justify-content: space-between; flex-wrap: wrap; gap: 12px; padding-top: 11px; border-top: 1px solid rgb(255 255 255 / 14%); }
 }
 @keyframes orbit-satellites { to { transform: rotate(360deg); } }
 @keyframes keep-satellite-upright { to { transform: rotate(-360deg); } }

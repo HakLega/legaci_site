@@ -202,6 +202,7 @@ export default function Home() {
           </a>
           <div className="footer-meta">
             <p>Consultoria regulatória</p>
+            <a href="/privacidade">Política de Privacidade</a>
             <span>© {new Date().getFullYear()} Leggare</span>
           </div>
         </div>
