@@ -1,0 +1,20 @@
+.page { min-height: 100vh; background: var(--white); }
+.hero { padding-block: clamp(62px, 8vw, 92px) clamp(46px, 6vw, 66px); background: var(--paper); border-bottom: 1px solid var(--line); }
+.eyebrow { margin: 0 0 17px; color: var(--clay); font-size: 11px; font-weight: 800; letter-spacing: .15em; line-height: 1.4; text-transform: uppercase; }
+.title { max-width: 850px; margin: 0; color: var(--ink); font-family: Georgia, "Times New Roman", serif; font-size: clamp(42px, 5.7vw, 64px); font-weight: 400; letter-spacing: -.045em; line-height: 1.08; }
+.updated { margin: 17px 0 0; color: var(--muted); font-size: 13px; }
+.content { max-width: 900px; padding-block: 42px 90px; }
+.intro { margin: 0 0 14px; color: var(--ink-soft); font-size: 16px; line-height: 1.85; }
+.section { padding-block: 24px; border-bottom: 1px solid var(--line); }
+.section h2 { margin: 0; color: var(--ink); font-family: Georgia, "Times New Roman", serif; font-size: clamp(22px, 3vw, 28px); font-weight: 400; letter-spacing: -.025em; line-height: 1.25; }
+.section p, .section ul { margin: 13px 0 0; color: var(--muted); font-size: 14px; line-height: 1.85; }
+.section p + p { margin-top: 9px; }
+.section ul { padding-left: 22px; }
+.section li + li { margin-top: 5px; }
+.section code { padding: 2px 6px; color: var(--forest-deep); background: var(--paper); font-size: .95em; }
+.section address { margin-top: 12px; color: var(--muted); font-size: 14px; font-style: normal; line-height: 1.9; }
+.section address a { color: var(--forest); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.relatedLinks { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 14px 24px; padding-top: 27px; }
+.relatedLinks a { display: inline-flex; align-items: center; color: var(--forest); font-size: 13px; font-weight: 700; }
+.relatedLinks a:hover { color: var(--clay); }
+@media (max-width: 720px) { .hero { padding-block: 58px 46px; } .content { padding-block: 32px 70px; } .intro { font-size: 15px; } .section { padding-block: 21px; } .relatedLinks { flex-direction: column; align-items: flex-start; } }
